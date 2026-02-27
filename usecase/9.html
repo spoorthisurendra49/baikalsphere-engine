@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Policy Approval &amp; Version Comparison - CreditFlow</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+            extend: {
+                colors: {
+                    "primary": "#135bec",
+                    "background-light": "#f6f6f8",
+                    "background-dark": "#101622",
+                },
+                fontFamily: {
+                    "display": ["Manrope", "sans-serif"],
+                    "body": ["Noto Sans", "sans-serif"],
+                    "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+                },
+                borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d121b] dark:text-white font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e7ebf3] dark:border-gray-800 bg-white dark:bg-[#1a202c] px-6 lg:px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-[#0d121b] dark:text-white">
+<div class="size-8 text-primary">
+<svg class="w-full h-full" fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6_535)">
+<path clip-rule="evenodd" d="M47.2426 24L24 47.2426L0.757355 24L24 0.757355L47.2426 24ZM12.2426 21H35.7574L24 9.24264L12.2426 21Z" fill="currentColor" fill-rule="evenodd"></path>
+</g>
+<defs>
+<clippath id="clip0_6_535"><rect fill="white" height="48" width="48"></rect></clippath>
+</defs>
+</svg>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-[-0.015em]">CreditFlow</h2>
+</div>
+<div class="hidden md:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-[#e7ebf3] dark:bg-gray-800">
+<div class="text-[#4c669a] flex border-none items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d121b] dark:text-white focus:outline-0 focus:ring-0 border-none bg-transparent focus:border-none h-full placeholder:text-[#4c669a] px-4 rounded-l-none border-l-0 pl-2 text-sm font-normal leading-normal" placeholder="Search policies..." value=""/>
+</div>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-4 lg:gap-8 items-center">
+<div class="hidden lg:flex items-center gap-6">
+<a class="text-[#0d121b] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-[#0d121b] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Policies</a>
+<a class="text-primary text-sm font-bold leading-normal" href="#">Approvals</a>
+<a class="text-[#0d121b] dark:text-gray-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Audit Logs</a>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center w-10 h-10 rounded-full bg-[#e7ebf3] dark:bg-gray-800 text-[#0d121b] dark:text-white hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-white dark:border-gray-800 shadow-sm" data-alt="User profile picture showing a smiling professional" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBXoGdoP47f5b2YgKktYhUQ4hmqdBdQpLd-JmW0DmjT8KosSlPvkeBEVTgnGXkim_ZZtliXM9TNeM8YKExh2UoAlkTBewiDnPDG4yW5DCMqAtgIPBbuPWESBSQec8butRrYYbmdSHGMOIBp7yrYmPFhQDNcor9q7w64hqSq6dDQhQoJNuZiHtLFSjj3y-5IjrxKAGkKjmxU6OWDb_KIK5QCZC-YQmQsLbSFt8qOHnu4HfCo2bFRxaT_d_9x4QlCGouFpEYSzc2BK2c");'></div>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-[1440px] mx-auto px-4 lg:px-10 py-6 lg:py-8">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 px-1 mb-2">
+<a class="text-[#4c669a] text-sm font-medium leading-normal hover:underline" href="#">Policies</a>
+<span class="text-[#4c669a] text-sm font-medium leading-normal">/</span>
+<a class="text-[#4c669a] text-sm font-medium leading-normal hover:underline" href="#">Commercial Lending</a>
+<span class="text-[#4c669a] text-sm font-medium leading-normal">/</span>
+<span class="text-[#0d121b] dark:text-gray-300 text-sm font-medium leading-normal">Policy #CL-2024-004</span>
+</div>
+<!-- Page Heading -->
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-8">
+<div class="flex flex-col gap-2">
+<h1 class="text-[#0d121b] dark:text-white text-3xl lg:text-4xl font-black leading-tight tracking-[-0.033em]">
+                        Commercial Auto Loan v2.1
+                    </h1>
+<div class="flex items-center gap-3 text-[#4c669a] dark:text-gray-400 text-sm md:text-base font-normal">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400"></span> Pending Review
+                        </span>
+<span>•</span>
+<span>Last modified by Sarah Jenkins</span>
+<span>•</span>
+<span>Updated 2 hours ago</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#1a202c] border border-[#e7ebf3] dark:border-gray-700 rounded-lg text-sm font-bold text-[#0d121b] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">print</span>
+                        Print Summary
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#1a202c] border border-[#e7ebf3] dark:border-gray-700 rounded-lg text-sm font-bold text-[#0d121b] dark:text-white hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">code</span>
+                        View JSON
+                    </button>
+</div>
+</div>
+<!-- Layout Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Diff Engine (Takes up 7 or 8 cols) -->
+<div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-6">
+<!-- Version Selectors -->
+<div class="flex flex-col sm:flex-row gap-4 p-5 bg-white dark:bg-[#1a202c] rounded-xl shadow-sm border border-[#e7ebf3] dark:border-gray-800">
+<div class="flex-1">
+<label class="block text-xs font-semibold text-[#4c669a] mb-1.5 uppercase tracking-wide">Base Version (Active)</label>
+<div class="relative">
+<select class="w-full h-12 pl-4 pr-10 rounded-lg border border-[#cfd7e7] dark:border-gray-600 bg-[#f8f9fc] dark:bg-gray-800 text-[#0d121b] dark:text-white font-medium focus:ring-2 focus:ring-primary focus:border-transparent appearance-none">
+<option value="v2.0">v2.0 - Published Oct 01, 2023</option>
+<option value="v1.9">v1.9 - Archived Sep 15, 2023</option>
+</select>
+<div class="absolute right-3 top-3 pointer-events-none text-[#4c669a]">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+<div class="hidden sm:flex items-center justify-center pt-6 text-[#4c669a]">
+<span class="material-symbols-outlined">arrow_forward</span>
+</div>
+<div class="flex-1">
+<label class="block text-xs font-semibold text-[#4c669a] mb-1.5 uppercase tracking-wide">Compare Version (Proposed)</label>
+<div class="relative">
+<select class="w-full h-12 pl-4 pr-10 rounded-lg border border-primary dark:border-primary bg-white dark:bg-gray-800 text-[#0d121b] dark:text-white font-medium focus:ring-2 focus:ring-primary focus:border-transparent appearance-none shadow-[0_0_0_1px_rgba(19,91,236,1)]">
+<option selected="" value="v2.1">v2.1 - Draft (Current)</option>
+<option value="v2.0">v2.0 - Active</option>
+</select>
+<div class="absolute right-3 top-3 pointer-events-none text-primary">
+<span class="material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Diff Viewer -->
+<div class="flex flex-col bg-white dark:bg-[#1a202c] rounded-xl shadow-sm border border-[#e7ebf3] dark:border-gray-800 overflow-hidden">
+<div class="flex items-center justify-between px-5 py-4 border-b border-[#e7ebf3] dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/50">
+<h3 class="text-base font-bold text-[#0d121b] dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-500">difference</span>
+                                Policy Rules Comparison
+                            </h3>
+<div class="flex items-center gap-4 text-xs font-medium">
+<div class="flex items-center gap-1.5">
+<div class="w-3 h-3 rounded-[2px] bg-red-100 dark:bg-red-900/40 border border-red-200 dark:border-red-800/50"></div>
+<span class="text-gray-600 dark:text-gray-400">Removed</span>
+</div>
+<div class="flex items-center gap-1.5">
+<div class="w-3 h-3 rounded-[2px] bg-green-100 dark:bg-green-900/40 border border-green-200 dark:border-green-800/50"></div>
+<span class="text-gray-600 dark:text-gray-400">Added</span>
+</div>
+</div>
+</div>
+<div class="font-mono text-sm overflow-x-auto">
+<!-- Code Header -->
+<div class="flex bg-gray-50 dark:bg-gray-900 border-b border-[#e7ebf3] dark:border-gray-800 text-xs text-gray-500 font-semibold uppercase py-2">
+<div class="w-12 text-center shrink-0 border-r border-[#e7ebf3] dark:border-gray-800">Ln</div>
+<div class="px-4">Content</div>
+</div>
+<!-- Unchanged Block -->
+<div class="flex hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<div class="w-12 py-1.5 text-center text-gray-400 shrink-0 border-r border-[#e7ebf3] dark:border-gray-800 bg-gray-50/30 dark:bg-gray-900/30">10</div>
+<div class="px-4 py-1.5 text-gray-600 dark:text-gray-400 whitespace-pre">rule "Commercial_Auto_Eligbility" {</div>
+</div>
+<div class="flex hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<div class="w-12 py-1.5 text-center text-gray-400 shrink-0 border-r border-[#e7ebf3] dark:border-gray-800 bg-gray-50/30 dark:bg-gray-900/30">11</div>
+<div class="px-4 py-1.5 text-gray-600 dark:text-gray-400 whitespace-pre">    currency = "USD"</div>
+</div>
+<!-- Changed Block -->
+<div class="flex bg-red-50 dark:bg-red-900/10 hover:bg-red-100/50 dark:hover:bg-red-900/20 transition-colors group">
+<div class="w-12 py-1.5 text-center text-red-400 shrink-0 border-r border-red-100 dark:border-red-900/30 select-none">-</div>
+<div class="px-4 py-1.5 text-red-700 dark:text-red-300 font-medium whitespace-pre w-full block">    min_credit_score = 650</div>
+</div>
+<div class="flex bg-green-50 dark:bg-green-900/10 hover:bg-green-100/50 dark:hover:bg-green-900/20 transition-colors group">
+<div class="w-12 py-1.5 text-center text-green-500 shrink-0 border-r border-green-100 dark:border-green-900/30 select-none">+</div>
+<div class="px-4 py-1.5 text-green-700 dark:text-green-300 font-medium whitespace-pre w-full block">    min_credit_score = 680</div>
+</div>
+<!-- Unchanged Block -->
+<div class="flex hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<div class="w-12 py-1.5 text-center text-gray-400 shrink-0 border-r border-[#e7ebf3] dark:border-gray-800 bg-gray-50/30 dark:bg-gray-900/30">12</div>
+<div class="px-4 py-1.5 text-gray-600 dark:text-gray-400 whitespace-pre">    max_dti_ratio = 45.0</div>
+</div>
+<!-- Changed Block -->
+<div class="flex bg-green-50 dark:bg-green-900/10 hover:bg-green-100/50 dark:hover:bg-green-900/20 transition-colors group">
+<div class="w-12 py-1.5 text-center text-green-500 shrink-0 border-r border-green-100 dark:border-green-900/30 select-none">+</div>
+<div class="px-4 py-1.5 text-green-700 dark:text-green-300 font-medium whitespace-pre w-full block">    require_collateral_validation = true</div>
+</div>
+<!-- Unchanged Block -->
+<div class="flex hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<div class="w-12 py-1.5 text-center text-gray-400 shrink-0 border-r border-[#e7ebf3] dark:border-gray-800 bg-gray-50/30 dark:bg-gray-900/30">13</div>
+<div class="px-4 py-1.5 text-gray-600 dark:text-gray-400 whitespace-pre">    business_age_months &gt;= 24</div>
+</div>
+<div class="flex hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<div class="w-12 py-1.5 text-center text-gray-400 shrink-0 border-r border-[#e7ebf3] dark:border-gray-800 bg-gray-50/30 dark:bg-gray-900/30">14</div>
+<div class="px-4 py-1.5 text-gray-600 dark:text-gray-400 whitespace-pre">}</div>
+</div>
+<div class="flex hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<div class="w-12 py-1.5 text-center text-gray-400 shrink-0 border-r border-[#e7ebf3] dark:border-gray-800 bg-gray-50/30 dark:bg-gray-900/30">15</div>
+<div class="px-4 py-1.5 text-gray-600 dark:text-gray-400 whitespace-pre"></div>
+</div>
+</div>
+<div class="bg-gray-50 dark:bg-gray-900 px-5 py-3 border-t border-[#e7ebf3] dark:border-gray-800 text-xs text-gray-500 text-center">
+                            End of file. 2 additions, 1 deletion.
+                        </div>
+</div>
+</div>
+<!-- Right Column: Approval & Audit (Takes up 5 or 4 cols) -->
+<div class="lg:col-span-5 xl:col-span-4 flex flex-col gap-6">
+<!-- Approval Panel -->
+<div class="bg-white dark:bg-[#1a202c] rounded-xl shadow-md border border-[#e7ebf3] dark:border-gray-800 p-6 sticky top-24">
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold text-[#0d121b] dark:text-white">Review Action</h2>
+<div class="text-xs font-semibold text-orange-600 bg-orange-50 dark:bg-orange-900/20 px-2 py-1 rounded">Action Required</div>
+</div>
+<label class="block mb-4">
+<span class="text-sm font-medium text-[#0d121b] dark:text-gray-300 mb-1 block">Approval Notes</span>
+<textarea class="w-full min-h-[120px] rounded-lg border border-[#cfd7e7] dark:border-gray-600 bg-[#f8f9fc] dark:bg-gray-800 text-[#0d121b] dark:text-white placeholder:text-[#4c669a] p-3 text-sm focus:ring-2 focus:ring-primary focus:border-transparent resize-none" placeholder="Add comments regarding this policy change for the audit log..."></textarea>
+</label>
+<div class="flex flex-col sm:flex-row gap-3">
+<button class="flex-1 bg-primary hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-lg shadow-lg shadow-blue-500/20 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+                                Approve &amp; Publish
+                            </button>
+<button class="flex-1 bg-white dark:bg-transparent border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 font-bold py-2.5 px-4 rounded-lg transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">cancel</span>
+                                Send Back
+                            </button>
+</div>
+</div>
+<!-- Audit History -->
+<div class="bg-white dark:bg-[#1a202c] rounded-xl shadow-sm border border-[#e7ebf3] dark:border-gray-800 p-6">
+<h2 class="text-lg font-bold text-[#0d121b] dark:text-white mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-500">history</span>
+                            Audit History
+                        </h2>
+<div class="relative pl-2">
+<!-- Vertical Line -->
+<div class="absolute left-[19px] top-2 bottom-4 w-[2px] bg-[#e7ebf3] dark:bg-gray-800"></div>
+<!-- Timeline Item 1 -->
+<div class="relative flex gap-4 mb-8">
+<div class="relative z-10 shrink-0">
+<div class="w-10 h-10 rounded-full border-4 border-white dark:border-[#1a202c] shadow-sm bg-green-100 dark:bg-green-900 flex items-center justify-center text-green-600 dark:text-green-300">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+</div>
+<div class="flex-1 pt-1">
+<div class="flex items-center justify-between mb-1">
+<span class="text-sm font-bold text-[#0d121b] dark:text-white">Simulation Passed</span>
+<span class="text-xs text-[#4c669a]">10:45 AM</span>
+</div>
+<p class="text-sm text-gray-600 dark:text-gray-400">Automated risk impact analysis completed. Impact within 5% tolerance.</p>
+<div class="mt-2 text-xs font-mono bg-[#f8f9fc] dark:bg-gray-800 p-2 rounded border border-[#e7ebf3] dark:border-gray-700 text-[#4c669a]">
+                                        Risk Score: 98/100
+                                    </div>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative flex gap-4 mb-8">
+<div class="relative z-10 shrink-0">
+<div class="w-10 h-10 rounded-full border-4 border-white dark:border-[#1a202c] shadow-sm bg-cover bg-center" data-alt="Portrait of Sarah Jenkins" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpTwJLTi3s9O9-0puSyW_jTlsh96cR-37kY_OXUJLctWI5MXknWBi7tJlbl-4_Khw92d9TEy2fAy4DhHKdsmxARJofrBgjKbRnuhfNhtbIS16oQf-VRyRFa4CRTRxLiN7-HkucjIy89cOGfp4EFEO3UGAQLgHthg87I0dqPwIkTBdhdoFMKLXL4oJIGNlllkgiwYwJ0Lg2oKs6FEQdhYSY3Y-FRoOdVQbtmN8DE3FaPwaVQ3XEB73bMf_9DNyMea4IShz-j9-_fpU");'></div>
+</div>
+<div class="flex-1 pt-1">
+<div class="flex items-center justify-between mb-1">
+<span class="text-sm font-bold text-[#0d121b] dark:text-white">Edited by Sarah Jenkins</span>
+<span class="text-xs text-[#4c669a]">Yesterday</span>
+</div>
+<p class="text-sm text-gray-600 dark:text-gray-400">Updated risk tier thresholds and increased minimum credit score requirement.</p>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative flex gap-4">
+<div class="relative z-10 shrink-0">
+<div class="w-10 h-10 rounded-full border-4 border-white dark:border-[#1a202c] shadow-sm bg-cover bg-center" data-alt="Portrait of John Doe" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCtagzNeG2-1e7xdasLyLhxzV4x_UfAUclefPsfBR3Gr-7RVyqBB9YWpSsEa7CM1QRR4iqUh-kNZjcyRqJU7pR30PG4RbKJcPhqTIEAtRKP62sUx4r5a6yZgVhGHHbNZi7ouCION0dAITWo2RNomYoVyzQt0vD_duP3P3Fky-j6568DzRkxSiLl4SGk2ECSk594R2nwKu2t7t1MEFEjrawVga4S7yPMqa1Gf7jTlwCVGi8oaBZFeoZzqZN6NkXRt6HxpGX6SQd-HVs");'></div>
+</div>
+<div class="flex-1 pt-1">
+<div class="flex items-center justify-between mb-1">
+<span class="text-sm font-bold text-[#0d121b] dark:text-white">Created by John Doe</span>
+<span class="text-xs text-[#4c669a]">Oct 24</span>
+</div>
+<p class="text-sm text-gray-600 dark:text-gray-400">Initial draft v2.1 created from active branch.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

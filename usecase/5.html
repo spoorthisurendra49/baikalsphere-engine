@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Step 4: Rule Engine Builder - CreditPolicy Suite</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#135bec",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101622",
+              "surface-light": "#ffffff",
+              "surface-dark": "#1a2233",
+            },
+            fontFamily: {
+              "display": ["Manrope", "sans-serif"],
+              "body": ["Noto Sans", "sans-serif"],
+            },
+            borderRadius: {
+                "DEFAULT": "0.25rem", 
+                "lg": "0.5rem", 
+                "xl": "0.75rem", 
+                "full": "9999px"
+            },
+            boxShadow: {
+                'card': '0 2px 8px rgba(0,0,0,0.05)',
+                'card-hover': '0 4px 12px rgba(0,0,0,0.08)',
+                'floating': '0 8px 24px rgba(0,0,0,0.12)'
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        .connector-line-vertical {
+            width: 2px;
+            background-color: #cbd5e1;
+            flex-grow: 1;
+        }
+
+        .connector-line-horizontal {
+            height: 2px;
+            background-color: #cbd5e1;
+            width: 24px;
+        }
+
+        .tree-node::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 20px;
+            background-color: #cbd5e1;
+            transform: translateX(-50%);
+        }
+        
+        .tree-node:first-child::before {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d121b] font-display antialiased overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="flex flex-none items-center justify-between whitespace-nowrap border-b border-solid border-[#e7ebf3] dark:border-gray-800 bg-surface-light dark:bg-surface-dark px-6 py-3 z-20">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-[#0d121b] dark:text-white">
+<div class="size-8 rounded bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">account_balance</span>
+</div>
+<h2 class="text-[#0d121b] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">CreditPolicy Suite</h2>
+</div>
+<!-- Contextual Breadcrumb/Search -->
+<div class="hidden md:flex items-center text-sm gap-2 text-slate-500">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+<span>Policy Draft #9928</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+<span class="text-primary font-medium">Rule Engine</span>
+</div>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-bold" href="#">Policy Manager</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary text-sm font-medium transition-colors" href="#">Analytics</a>
+</nav>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
+<div class="flex items-center gap-3">
+<button class="relative flex items-center justify-center size-9 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-slate-600">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 ring-2 ring-slate-100 cursor-pointer" data-alt="User profile avatar showing a professional looking person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuApx879OgZKmejsQh8HVaFfEHOL3DJqH1eHMfOUjHmmqR9PYK8D3HymKm97P2nZtOz3g97Gq_7ftMAikrjphZtUV8ml7l6YvoQNLTKgaPHGBy2RE5s6TuB7P1HNxAd48_fOjZ_rLrce7nd5ekQRN3QtF9tb2U1-byBQkE-Sooh1k5leXYMcAST0_Oo1qmjL3He0WtaRoczc67C9lWvBDhskv3ixQ5eIrjNHJT7V6JehPMU7g571YQBTewpD9VjtNDHarax-4rW8D4w");'>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- Left Sidebar: Toolbox -->
+<aside class="w-80 flex-none flex flex-col bg-surface-light dark:bg-surface-dark border-r border-[#e7ebf3] dark:border-gray-800 overflow-hidden z-10 shadow-sm">
+<div class="p-4 border-b border-[#e7ebf3] dark:border-gray-800">
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Components</h3>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined text-[20px]">search</span>
+<input class="w-full pl-9 pr-4 py-2 bg-background-light dark:bg-gray-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/20 placeholder-slate-400 text-slate-700 dark:text-slate-200" placeholder="Search parameters..." type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-2">
+<!-- Group 1 -->
+<details class="group" open="">
+<summary class="flex cursor-pointer items-center justify-between p-2 rounded hover:bg-slate-50 dark:hover:bg-gray-800/50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">person</span>
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Borrower Data</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pl-2 pt-2 pb-4 space-y-2">
+<div class="flex items-center gap-3 p-2 bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 rounded shadow-sm cursor-move hover:border-primary/50 group/item">
+<span class="material-symbols-outlined text-slate-300 text-[18px]">drag_indicator</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-700 dark:text-slate-200">Annual Income</span>
+<span class="text-[10px] text-slate-500">Number (Currency)</span>
+</div>
+<span class="ml-auto material-symbols-outlined text-slate-300 text-[16px] opacity-0 group-hover/item:opacity-100">add_circle</span>
+</div>
+<div class="flex items-center gap-3 p-2 bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 rounded shadow-sm cursor-move hover:border-primary/50 group/item">
+<span class="material-symbols-outlined text-slate-300 text-[18px]">drag_indicator</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-700 dark:text-slate-200">Employment Status</span>
+<span class="text-[10px] text-slate-500">String (Enum)</span>
+</div>
+<span class="ml-auto material-symbols-outlined text-slate-300 text-[16px] opacity-0 group-hover/item:opacity-100">add_circle</span>
+</div>
+<div class="flex items-center gap-3 p-2 bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 rounded shadow-sm cursor-move hover:border-primary/50 group/item">
+<span class="material-symbols-outlined text-slate-300 text-[18px]">drag_indicator</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-700 dark:text-slate-200">Age</span>
+<span class="text-[10px] text-slate-500">Number</span>
+</div>
+<span class="ml-auto material-symbols-outlined text-slate-300 text-[16px] opacity-0 group-hover/item:opacity-100">add_circle</span>
+</div>
+</div>
+</details>
+<!-- Group 2 -->
+<details class="group" open="">
+<summary class="flex cursor-pointer items-center justify-between p-2 rounded hover:bg-slate-50 dark:hover:bg-gray-800/50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">credit_score</span>
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Credit Bureau</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pl-2 pt-2 pb-4 space-y-2">
+<div class="flex items-center gap-3 p-2 bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 rounded shadow-sm cursor-move hover:border-primary/50 group/item">
+<span class="material-symbols-outlined text-slate-300 text-[18px]">drag_indicator</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-700 dark:text-slate-200">FICO Score v9</span>
+<span class="text-[10px] text-slate-500">Number (Range 300-850)</span>
+</div>
+<span class="ml-auto material-symbols-outlined text-slate-300 text-[16px] opacity-0 group-hover/item:opacity-100">add_circle</span>
+</div>
+<div class="flex items-center gap-3 p-2 bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 rounded shadow-sm cursor-move hover:border-primary/50 group/item">
+<span class="material-symbols-outlined text-slate-300 text-[18px]">drag_indicator</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-700 dark:text-slate-200">Total Trade Lines</span>
+<span class="text-[10px] text-slate-500">Number</span>
+</div>
+<span class="ml-auto material-symbols-outlined text-slate-300 text-[16px] opacity-0 group-hover/item:opacity-100">add_circle</span>
+</div>
+<div class="flex items-center gap-3 p-2 bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 rounded shadow-sm cursor-move hover:border-primary/50 group/item">
+<span class="material-symbols-outlined text-slate-300 text-[18px]">drag_indicator</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-slate-700 dark:text-slate-200">Delinquencies (30d)</span>
+<span class="text-[10px] text-slate-500">Number</span>
+</div>
+<span class="ml-auto material-symbols-outlined text-slate-300 text-[16px] opacity-0 group-hover/item:opacity-100">add_circle</span>
+</div>
+</div>
+</details>
+<!-- Group 3: Logic -->
+<details class="group">
+<summary class="flex cursor-pointer items-center justify-between p-2 rounded hover:bg-slate-50 dark:hover:bg-gray-800/50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-indigo-500 text-[20px]">schema</span>
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Logic Operators</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="pl-2 pt-2 space-y-2">
+<div class="flex items-center gap-3 p-2 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800 rounded shadow-sm cursor-move hover:border-indigo-400">
+<span class="material-symbols-outlined text-indigo-300 text-[18px]">drag_indicator</span>
+<span class="text-xs font-bold text-indigo-700 dark:text-indigo-200">Condition Group (AND/OR)</span>
+</div>
+<div class="flex items-center gap-3 p-2 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800 rounded shadow-sm cursor-move hover:border-indigo-400">
+<span class="material-symbols-outlined text-indigo-300 text-[18px]">drag_indicator</span>
+<span class="text-xs font-bold text-indigo-700 dark:text-indigo-200">Switch / Case</span>
+</div>
+</div>
+</details>
+</div>
+<div class="p-4 bg-slate-50 dark:bg-slate-800/50 text-center border-t border-[#e7ebf3] dark:border-gray-800">
+<p class="text-xs text-slate-400">Drag components onto the canvas to build rules.</p>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col min-w-0 bg-[#f8f9fc] dark:bg-background-dark relative">
+<!-- Page Heading & Actions -->
+<div class="flex-none flex items-center justify-between px-8 py-5 bg-surface-light dark:bg-surface-dark/50 z-10 border-b border-dashed border-slate-200">
+<div class="flex flex-col gap-1">
+<h1 class="text-2xl font-bold text-[#0d121b] dark:text-white leading-tight">Define Credit Decision Logic</h1>
+<p class="text-sm text-[#4c669a] dark:text-slate-400">Step 4: Drag parameters to build your approval matrix.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 font-bold text-sm bg-white dark:bg-slate-800 hover:bg-slate-50 transition-colors">
+                        Test Logic
+                    </button>
+<button class="px-6 py-2 rounded-lg bg-primary text-white font-bold text-sm shadow-lg shadow-blue-500/20 hover:bg-blue-600 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                        Save &amp; Continue
+                    </button>
+</div>
+</div>
+<!-- Canvas Area -->
+<div class="flex-1 overflow-auto p-10 relative">
+<!-- Background grid pattern -->
+<div class="absolute inset-0 opacity-40 pointer-events-none" style="background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 20px 20px;">
+</div>
+<!-- Logic Tree Container -->
+<div class="relative w-full max-w-[900px] mx-auto pb-24">
+<!-- Start Node -->
+<div class="flex flex-col items-center">
+<div class="rounded-full bg-slate-800 text-white px-6 py-2 font-bold text-sm shadow-lg z-10 mb-2 border-4 border-[#f8f9fc] dark:border-background-dark">
+                            START
+                        </div>
+<div class="h-8 w-0.5 bg-slate-300"></div>
+<span class="material-symbols-outlined text-slate-300 -mt-2 mb-1">arrow_drop_down</span>
+</div>
+<!-- Main Logic Block (Root) -->
+<div class="flex flex-col gap-6">
+<!-- Logic Group: Credit Score Check -->
+<div class="relative flex flex-col bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-slate-700 shadow-card p-1 group hover:shadow-card-hover transition-shadow">
+<!-- Group Header -->
+<div class="absolute -top-3 left-6 px-3 py-1 bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200 text-xs font-bold rounded uppercase tracking-wider border border-white dark:border-surface-dark">
+                                Primary Check
+                            </div>
+<!-- Rule 1 -->
+<div class="flex items-center gap-4 p-4 border-b border-slate-100 dark:border-slate-800 last:border-0">
+<div class="p-2 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-primary">
+<span class="material-symbols-outlined">credit_score</span>
+</div>
+<div class="flex-1 flex flex-col md:flex-row md:items-center gap-3">
+<span class="font-bold text-sm w-32 dark:text-white">FICO Score v9</span>
+<select class="form-select text-sm py-1.5 px-3 rounded border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:border-primary focus:ring-primary/20">
+<option value="gt">Greater than</option>
+<option value="lt">Less than</option>
+<option value="eq">Equals</option>
+</select>
+<input class="form-input w-24 text-sm py-1.5 px-3 rounded border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-mono focus:border-primary focus:ring-primary/20" type="number" value="720"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-1.5 text-slate-400 hover:text-red-500 rounded hover:bg-red-50 transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Connector "AND" -->
+<div class="relative flex items-center justify-center py-2">
+<div class="absolute inset-x-0 top-1/2 h-px bg-slate-100 dark:bg-slate-700"></div>
+<span class="relative z-10 px-2 bg-white dark:bg-surface-dark text-[10px] font-bold text-slate-400 uppercase tracking-widest">AND</span>
+</div>
+<!-- Rule 2 -->
+<div class="flex items-center gap-4 p-4">
+<div class="p-2 rounded-lg bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined">work</span>
+</div>
+<div class="flex-1 flex flex-col md:flex-row md:items-center gap-3">
+<span class="font-bold text-sm w-32 dark:text-white">Employment</span>
+<select class="form-select text-sm py-1.5 px-3 rounded border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:border-primary focus:ring-primary/20">
+<option value="is">Is</option>
+<option value="is_not">Is Not</option>
+</select>
+<select class="form-select min-w-[140px] text-sm py-1.5 px-3 rounded border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:border-primary focus:ring-primary/20">
+<option value="employed">Employed (Full-Time)</option>
+<option value="self_employed">Self Employed</option>
+<option value="unemployed">Unemployed</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-1.5 text-slate-400 hover:text-red-500 rounded hover:bg-red-50 transition-colors">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Decision Split -->
+<div class="flex flex-col items-center w-full">
+<div class="h-8 w-0.5 bg-slate-300"></div>
+<!-- Branch Container -->
+<div class="flex w-full justify-center gap-8 relative pt-6">
+<!-- Top connecting lines for branching -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 h-6 w-0.5 bg-slate-300"></div>
+<div class="absolute top-6 left-[25%] right-[25%] h-0.5 bg-slate-300 border-t-2 border-dashed border-slate-300"></div>
+<div class="absolute top-6 left-[25%] h-4 w-0.5 bg-slate-300"></div> <!-- Left Drop -->
+<div class="absolute top-6 right-[25%] h-4 w-0.5 bg-slate-300"></div> <!-- Right Drop -->
+<!-- Branch: TRUE -->
+<div class="flex-1 max-w-sm flex flex-col items-center">
+<div class="bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 px-3 py-1 text-xs font-bold rounded-full mb-3 border border-green-200 dark:border-green-800">
+                                        IF MATCHES
+                                    </div>
+<!-- Nested condition -->
+<div class="w-full bg-white dark:bg-surface-dark p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm mb-4 relative">
+<div class="flex items-center gap-2 mb-2">
+<span class="text-xs font-bold text-slate-500 uppercase">Additional Check</span>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium dark:text-white">DTI Ratio</span>
+<span class="text-sm font-mono text-slate-500">&lt; 40%</span>
+</div>
+<input class="w-full accent-primary h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer" type="range" value="40"/>
+</div>
+</div>
+<div class="h-6 w-0.5 bg-green-300"></div>
+<span class="material-symbols-outlined text-green-300 -mt-2 mb-1">arrow_drop_down</span>
+<!-- Outcome: Approve -->
+<div class="w-full p-4 bg-green-50 dark:bg-green-900/20 border-2 border-green-200 dark:border-green-800 rounded-xl flex items-center gap-4 shadow-lg hover:scale-105 transition-transform cursor-pointer">
+<div class="size-10 rounded-full bg-green-500 flex items-center justify-center text-white shadow-md">
+<span class="material-symbols-outlined">check</span>
+</div>
+<div>
+<h4 class="font-bold text-green-800 dark:text-green-200">Approve</h4>
+<p class="text-xs text-green-700 dark:text-green-300">Tier 1 Interest Rate</p>
+</div>
+</div>
+</div>
+<!-- Branch: FALSE -->
+<div class="flex-1 max-w-sm flex flex-col items-center">
+<div class="bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-3 py-1 text-xs font-bold rounded-full mb-3 border border-slate-300 dark:border-slate-600">
+                                        ELSE
+                                    </div>
+<!-- Nested condition -->
+<div class="w-full bg-white dark:bg-surface-dark p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm mb-4">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-slate-500 uppercase">Secondary Check</span>
+</div>
+<div class="flex flex-col gap-2">
+<p class="text-sm">Is <strong>Delinquency &lt; 2</strong>?</p>
+<div class="flex gap-2 mt-1">
+<span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-xs font-mono border border-slate-200 dark:border-slate-600">IF TRUE -&gt; REFER</span>
+<span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 rounded text-xs font-mono border border-slate-200 dark:border-slate-600">IF FALSE -&gt; REJECT</span>
+</div>
+</div>
+</div>
+<div class="h-6 w-0.5 bg-orange-300"></div>
+<span class="material-symbols-outlined text-orange-300 -mt-2 mb-1">arrow_drop_down</span>
+<!-- Outcome: Manual Review -->
+<div class="w-full p-4 bg-orange-50 dark:bg-orange-900/20 border-2 border-orange-200 dark:border-orange-800 rounded-xl flex items-center gap-4 shadow-lg hover:scale-105 transition-transform cursor-pointer">
+<div class="size-10 rounded-full bg-orange-500 flex items-center justify-center text-white shadow-md">
+<span class="material-symbols-outlined">assignment_ind</span>
+</div>
+<div>
+<h4 class="font-bold text-orange-800 dark:text-orange-200">Manual Review</h4>
+<p class="text-xs text-orange-700 dark:text-orange-300">Assign to Underwriter</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Add Node Button -->
+<div class="mt-12 flex justify-center">
+<button class="flex items-center gap-2 px-4 py-2 rounded-full border border-dashed border-slate-400 text-slate-500 hover:border-primary hover:text-primary hover:bg-white transition-all">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span class="text-sm font-semibold">Add New Logic Block</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Validation Footer (Sticky) -->
+<div class="flex-none bg-white dark:bg-surface-dark border-t border-slate-200 dark:border-slate-700 px-8 py-3 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-green-600">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span class="text-sm font-semibold">Logic Validated</span>
+</div>
+<div class="h-4 w-px bg-slate-300"></div>
+<span class="text-sm text-slate-500">Last saved: Just now</span>
+</div>
+<div class="flex items-center gap-4 text-xs text-slate-400">
+<span>Keyboard Shortcuts:</span>
+<span class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-600 font-mono">⌘ S</span> Save
+                     <span class="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded border border-slate-200 dark:border-slate-600 font-mono">Del</span> Remove Node
+                </div>
+</div>
+</main>
+</div>
+</body></html>

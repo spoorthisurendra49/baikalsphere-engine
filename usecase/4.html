@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Credit Policy Builder - Risk Parameters</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for table if needed */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d121b] dark:text-white font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e7ebf3] dark:border-gray-800 bg-white dark:bg-[#1a202c] px-6 lg:px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4 text-[#0d121b] dark:text-white">
+<div class="size-6 text-primary">
+<span class="material-symbols-outlined !text-[28px]">account_balance</span>
+</div>
+<h2 class="text-[#0d121b] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Credit Policy Builder</h2>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<button class="flex items-center gap-2 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span>Help Center</span>
+</button>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary/10 text-primary hover:bg-primary/20 transition-colors text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Save Draft</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 ring-2 ring-white dark:ring-gray-800 shadow-sm" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDGnSwK2N0I-hPTeo_VoLNj7mqvg4QXLBc1yeUuPlNmmqX5-orpd9lntOno90WiohOKUkjhWHd-gNQbyCMDLXhWWtTNigIWeMZT48yKHCzX_mp66IZB59fKKu45w_ENuTDSwzW2OMYVn_oA0tlhOMuOjOYHRW3TThOScyAc_vfoWCDaWP-q3nIlxu7AELJfs_mlMYFUo3XonmAHLDjBPBhBTw166pR4KKgoO31HYvCyzAjM_hu1m5tK6y29i0WR6lOy2PPUdL4J5MY");'></div>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center py-8 px-4 sm:px-6 lg:px-8">
+<div class="w-full max-w-[1200px] flex flex-col gap-6">
+<!-- Breadcrumbs -->
+<nav aria-label="Breadcrumb" class="flex px-1">
+<ol class="flex items-center space-x-2">
+<li>
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary text-sm font-medium" href="#">Policies</a>
+</li>
+<li>
+<span class="text-gray-400 dark:text-gray-600 text-sm">/</span>
+</li>
+<li>
+<a class="text-gray-500 dark:text-gray-400 hover:text-primary text-sm font-medium" href="#">New Consumer Policy</a>
+</li>
+<li>
+<span class="text-gray-400 dark:text-gray-600 text-sm">/</span>
+</li>
+<li>
+<span aria-current="page" class="text-primary font-medium text-sm">Risk Parameters</span>
+</li>
+</ol>
+</nav>
+<!-- Header Section with Progress -->
+<div class="flex flex-col lg:flex-row justify-between gap-6 items-start lg:items-end pb-4 border-b border-gray-200 dark:border-gray-800">
+<div class="flex flex-col gap-2 max-w-2xl">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-primary/10 text-primary text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">Step 3 of 5</span>
+</div>
+<h1 class="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">Configure Risk Parameters</h1>
+<p class="text-gray-500 dark:text-gray-400 text-base">Define the acceptable thresholds, limits, and scoring weights for the automated decision engine.</p>
+</div>
+<!-- Progress Bar Component -->
+<div class="w-full lg:w-1/3 flex flex-col gap-2">
+<div class="flex justify-between text-xs font-medium text-gray-500 dark:text-gray-400">
+<span>Progress</span>
+<span>60%</span>
+</div>
+<div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+<div class="bg-primary h-2 rounded-full transition-all duration-500 ease-out" style="width: 60%"></div>
+</div>
+</div>
+</div>
+<!-- Main Content Grid -->
+<div class="flex flex-col lg:flex-row gap-6">
+<!-- Left Column: Parameters Config -->
+<div class="flex-1 flex flex-col gap-6">
+<!-- Section: Income Analysis -->
+<div class="bg-white dark:bg-[#1a202c] rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 overflow-hidden">
+<div class="px-6 py-4 border-b border-gray-200 dark:border-gray-800 flex justify-between items-center bg-gray-50 dark:bg-[#202836]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-400">payments</span>
+<h3 class="font-bold text-gray-800 dark:text-gray-200">Income &amp; Debt Analysis</h3>
+</div>
+<button class="text-sm text-primary font-bold hover:text-primary/80 flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                                    Add Parameter
+                                </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-xs font-semibold text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-gray-700 bg-white dark:bg-[#1a202c]">
+<th class="px-6 py-3 w-[25%]">Parameter</th>
+<th class="px-4 py-3 w-[15%]">Operator</th>
+<th class="px-4 py-3 w-[20%]">Threshold</th>
+<th class="px-4 py-3 w-[20%]">Weightage</th>
+<th class="px-4 py-3 w-[10%] text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<!-- Row 1 -->
+<tr class="group hover:bg-gray-50 dark:hover:bg-[#202836] transition-colors border-b border-gray-100 dark:border-gray-800">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-semibold text-gray-900 dark:text-gray-100">DSR (Debt Service Ratio)</span>
+<span class="text-xs text-gray-500 dark:text-gray-400">Max allowed debt burden</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<div class="relative">
+<select class="block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 py-1.5 pl-3 pr-8 text-sm focus:border-primary focus:ring-primary sm:text-sm">
+<option>Less than (&lt;)</option>
+<option>Greater than (&gt;)</option>
+<option>Equal to (=)</option>
+</select>
+</div>
+</td>
+<td class="px-4 py-4">
+<div class="relative rounded-md shadow-sm">
+<input class="block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 pr-8 focus:border-primary focus:ring-primary sm:text-sm" id="dsr_val" name="dsr_val" placeholder="45" type="text"/>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+<span class="text-gray-500 sm:text-sm">%</span>
+</div>
+</div>
+</td>
+<td class="px-4 py-4">
+<div class="relative rounded-md shadow-sm">
+<input class="block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 pr-8 focus:border-primary focus:ring-primary sm:text-sm" type="number" value="20"/>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+<span class="text-gray-500 sm:text-sm">%</span>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-right">
+<button class="text-gray-400 hover:text-red-500 transition-colors p-1 rounded hover:bg-red-50 dark:hover:bg-red-900/20">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-gray-50 dark:hover:bg-[#202836] transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-semibold text-gray-900 dark:text-gray-100">Minimum Income</span>
+<span class="text-xs text-gray-500 dark:text-gray-400">Monthly gross income</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<select class="block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 py-1.5 pl-3 pr-8 text-sm focus:border-primary focus:ring-primary sm:text-sm">
+<option>Greater than (&gt;)</option>
+<option>Less than (&lt;)</option>
+</select>
+</td>
+<td class="px-4 py-4">
+<div class="relative rounded-md shadow-sm">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="text-gray-500 sm:text-sm">$</span>
+</div>
+<input class="block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 pl-7 focus:border-primary focus:ring-primary sm:text-sm" placeholder="3000" type="text"/>
+</div>
+</td>
+<td class="px-4 py-4">
+<div class="relative rounded-md shadow-sm">
+<input class="block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 pr-8 focus:border-primary focus:ring-primary sm:text-sm" type="number" value="15"/>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+<span class="text-gray-500 sm:text-sm">%</span>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-right">
+<button class="text-gray-400 hover:text-red-500 transition-colors p-1 rounded hover:bg-red-50 dark:hover:bg-red-900/20">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Section: Credit History -->
+<div class="bg-white dark:bg-[#1a202c] rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 overflow-hidden">
+<div class="px-6 py-4 border-b border-gray-200 dark:border-gray-800 flex justify-between items-center bg-gray-50 dark:bg-[#202836]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-400">history_edu</span>
+<h3 class="font-bold text-gray-800 dark:text-gray-200">Credit History &amp; Bureau Data</h3>
+</div>
+<button class="text-sm text-primary font-bold hover:text-primary/80 flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                                    Add Parameter
+                                </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-xs font-semibold text-gray-500 dark:text-gray-400 border-b border-gray-100 dark:border-gray-700 bg-white dark:bg-[#1a202c]">
+<th class="px-6 py-3 w-[25%]">Parameter</th>
+<th class="px-4 py-3 w-[15%]">Operator</th>
+<th class="px-4 py-3 w-[20%]">Threshold</th>
+<th class="px-4 py-3 w-[20%]">Weightage</th>
+<th class="px-4 py-3 w-[10%] text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<!-- Row 3 -->
+<tr class="group hover:bg-gray-50 dark:hover:bg-[#202836] transition-colors border-b border-gray-100 dark:border-gray-800">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-semibold text-gray-900 dark:text-gray-100">Bureau Score (FICO)</span>
+<span class="text-xs text-gray-500 dark:text-gray-400">Primary credit score</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<select class="block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 py-1.5 pl-3 pr-8 text-sm focus:border-primary focus:ring-primary sm:text-sm">
+<option>Greater than (&gt;)</option>
+<option>Less than (&lt;)</option>
+</select>
+</td>
+<td class="px-4 py-4">
+<input class="block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:border-primary focus:ring-primary sm:text-sm" placeholder="680" type="text"/>
+</td>
+<td class="px-4 py-4">
+<div class="relative rounded-md shadow-sm">
+<input class="block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 pr-8 focus:border-primary focus:ring-primary sm:text-sm" type="number" value="30"/>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+<span class="text-gray-500 sm:text-sm">%</span>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-right">
+<button class="text-gray-400 hover:text-red-500 transition-colors p-1 rounded hover:bg-red-50 dark:hover:bg-red-900/20">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-gray-50 dark:hover:bg-[#202836] transition-colors">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="font-semibold text-gray-900 dark:text-gray-100">Delinquencies (L12M)</span>
+<span class="text-xs text-gray-500 dark:text-gray-400">Late payments in last year</span>
+</div>
+</td>
+<td class="px-4 py-4">
+<select class="block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 py-1.5 pl-3 pr-8 text-sm focus:border-primary focus:ring-primary sm:text-sm">
+<option>Less than (&lt;)</option>
+<option>Greater than (&gt;)</option>
+</select>
+</td>
+<td class="px-4 py-4">
+<input class="block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 focus:border-primary focus:ring-primary sm:text-sm" placeholder="2" type="text"/>
+</td>
+<td class="px-4 py-4">
+<div class="relative rounded-md shadow-sm">
+<input class="block w-full rounded-md border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 pr-8 focus:border-primary focus:ring-primary sm:text-sm" type="number" value="25"/>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+<span class="text-gray-500 sm:text-sm">%</span>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-right">
+<button class="text-gray-400 hover:text-red-500 transition-colors p-1 rounded hover:bg-red-50 dark:hover:bg-red-900/20">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column: Stats & Validation -->
+<div class="lg:w-[340px] flex flex-col gap-6">
+<!-- Validation Card -->
+<div class="sticky top-24 flex flex-col gap-4">
+<div class="bg-white dark:bg-[#1a202c] rounded-xl shadow-lg border border-gray-200 dark:border-gray-800 p-6">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-yellow-500">warning</span>
+                                    Validation Status
+                                </h3>
+<div class="flex flex-col gap-4">
+<div class="p-4 bg-gray-50 dark:bg-[#202836] rounded-lg border border-gray-100 dark:border-gray-700">
+<p class="text-xs font-semibold uppercase text-gray-500 dark:text-gray-400 mb-1">Total Weightage</p>
+<div class="flex items-end justify-between">
+<p class="text-3xl font-black text-gray-900 dark:text-white">90%</p>
+<span class="text-xs font-medium text-yellow-600 bg-yellow-100 px-2 py-1 rounded">Target: 100%</span>
+</div>
+<div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5 mt-3">
+<div class="bg-yellow-500 h-1.5 rounded-full" style="width: 90%"></div>
+</div>
+<p class="text-xs text-gray-500 mt-2">You need to allocate <span class="font-bold text-gray-800 dark:text-gray-300">10%</span> more.</p>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center py-2 border-b border-dashed border-gray-200 dark:border-gray-700">
+<span class="text-sm text-gray-600 dark:text-gray-400">Parameters defined</span>
+<span class="text-sm font-bold text-gray-900 dark:text-white">4</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-dashed border-gray-200 dark:border-gray-700">
+<span class="text-sm text-gray-600 dark:text-gray-400">Categories</span>
+<span class="text-sm font-bold text-gray-900 dark:text-white">2</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-sm text-gray-600 dark:text-gray-400">Est. Approval Rate</span>
+<span class="text-sm font-bold text-primary">~68%</span>
+</div>
+</div>
+<div class="mt-2 p-3 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-200 text-xs rounded border border-blue-100 dark:border-blue-800/30 flex gap-2">
+<span class="material-symbols-outlined text-[16px] shrink-0 mt-0.5">info</span>
+<p>Parameters with higher weightage will have more impact on the final decision score.</p>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-3">
+<button class="w-full h-12 flex items-center justify-center bg-primary hover:bg-primary/90 text-white font-bold rounded-lg shadow-md hover:shadow-lg transition-all transform active:scale-[0.98]">
+                                    Continue to Step 4
+                                </button>
+<button class="w-full h-12 flex items-center justify-center bg-white dark:bg-[#1a202c] hover:bg-gray-50 dark:hover:bg-[#202836] border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-200 font-bold rounded-lg transition-colors">
+                                    Back
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

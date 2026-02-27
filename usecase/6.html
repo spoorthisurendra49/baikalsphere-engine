@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Credit Policy Builder - Step 5</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white h-screen flex flex-col overflow-hidden">
+<!-- Header -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-3 shrink-0 z-20">
+<div class="flex items-center gap-4">
+<div class="size-8 text-primary flex items-center justify-center">
+<svg class="w-full h-full" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"></path>
+</svg>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Credit Policy Builder</h2>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<div class="flex gap-2">
+<button class="flex items-center justify-center overflow-hidden rounded-lg h-10 w-10 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center overflow-hidden rounded-lg h-10 w-10 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<div class="h-10 w-10 rounded-full bg-cover bg-center border border-slate-200 dark:border-slate-700" data-alt="User profile avatar image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCn_KEqC96aqkpfXdGZALbAFzb8VItVNfEdnF9Ij-5KnMZrvJ9Imks-VcWswINUQSzzC-W5gULNcM2uP7uZ1AuzTfY0qiod96IwB-qDmu1iMUSLi8Ch7QuxptVMlr9GzmZMmTbgbzXTd1GGZeAqrK58JSjCK8t9UvRYPaJH1FdEufDrychS6AS9FBFMcMG5KcUqMLGxYP5F0gEKVg_f1ZnJT7j4-PaO_iacnaBYRAk84WmP13NYVoH4iKhpaO0taQ4ndAeDEqXgeQI");'></div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Sidebar - Rule Triggers -->
+<aside class="w-80 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col shrink-0">
+<div class="p-4 border-b border-slate-100 dark:border-slate-800">
+<!-- Progress Bar -->
+<div class="flex flex-col gap-2">
+<div class="flex gap-6 justify-between items-center">
+<p class="text-slate-900 dark:text-white text-sm font-semibold">Step 5 of 8</p>
+<span class="text-xs text-slate-500 dark:text-slate-400">62% Complete</span>
+</div>
+<div class="rounded-full bg-slate-200 dark:bg-slate-700 h-1.5 overflow-hidden">
+<div class="h-full rounded-full bg-primary transition-all duration-500" style="width: 62%;"></div>
+</div>
+</div>
+</div>
+<div class="p-4">
+<h3 class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-4">Rule Triggers</h3>
+<div class="flex flex-col gap-3">
+<!-- Rule Item 1 (Active) -->
+<div class="group cursor-pointer relative flex items-start gap-3 rounded-xl border border-primary bg-primary/5 p-3 transition-all">
+<div class="absolute right-3 top-3">
+<span class="flex h-2 w-2 rounded-full bg-orange-400 ring-4 ring-white dark:ring-slate-900"></span>
+</div>
+<div class="mt-0.5 text-primary">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+</div>
+<div class="flex flex-col gap-1 pr-2">
+<p class="text-primary text-sm font-bold leading-tight">Employment Type = Self-Employed</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium">Status: Draft</p>
+</div>
+</div>
+<!-- Rule Item 2 -->
+<div class="group cursor-pointer relative flex items-start gap-3 rounded-xl border border-transparent hover:border-slate-200 dark:hover:border-slate-700 p-3 transition-all hover:bg-slate-50 dark:hover:bg-slate-800">
+<div class="absolute right-3 top-3">
+<span class="flex h-2 w-2 rounded-full bg-emerald-500"></span>
+</div>
+<div class="mt-0.5 text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">score</span>
+</div>
+<div class="flex flex-col gap-1 pr-2">
+<p class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-tight group-hover:text-primary transition-colors">Credit Score &lt; 650</p>
+<p class="text-slate-400 dark:text-slate-500 text-xs font-medium">Status: Completed</p>
+</div>
+</div>
+<!-- Rule Item 3 -->
+<div class="group cursor-pointer relative flex items-start gap-3 rounded-xl border border-transparent hover:border-slate-200 dark:hover:border-slate-700 p-3 transition-all hover:bg-slate-50 dark:hover:bg-slate-800">
+<div class="absolute right-3 top-3">
+<span class="flex h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+</div>
+<div class="mt-0.5 text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">attach_money</span>
+</div>
+<div class="flex flex-col gap-1 pr-2">
+<p class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-tight group-hover:text-primary transition-colors">Loan Amount &gt; $1,000,000</p>
+<p class="text-slate-400 dark:text-slate-500 text-xs font-medium">Status: Pending</p>
+</div>
+</div>
+<!-- Rule Item 4 -->
+<div class="group cursor-pointer relative flex items-start gap-3 rounded-xl border border-transparent hover:border-slate-200 dark:hover:border-slate-700 p-3 transition-all hover:bg-slate-50 dark:hover:bg-slate-800">
+<div class="absolute right-3 top-3">
+<span class="flex h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+</div>
+<div class="mt-0.5 text-slate-400 dark:text-slate-500 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</div>
+<div class="flex flex-col gap-1 pr-2">
+<p class="text-slate-700 dark:text-slate-300 text-sm font-medium leading-tight group-hover:text-primary transition-colors">Risk Category: High</p>
+<p class="text-slate-400 dark:text-slate-500 text-xs font-medium">Status: Pending</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="flex-1 flex flex-col h-full bg-background-light dark:bg-background-dark overflow-hidden">
+<!-- Workspace Header -->
+<div class="pt-8 px-8 pb-4">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h1 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight mb-2">Clauses &amp; Documentation</h1>
+<p class="text-slate-500 dark:text-slate-400 max-w-2xl">Define legal terms and required proofs for the rule: <strong class="text-primary bg-primary/10 px-1.5 py-0.5 rounded">Employment Type = Self-Employed</strong></p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                            Version History
+                        </button>
+</div>
+</div>
+<!-- Tabs -->
+<div class="mt-6 border-b border-slate-200 dark:border-slate-700">
+<nav aria-label="Tabs" class="-mb-px flex space-x-8">
+<a class="border-primary text-primary whitespace-nowrap border-b-2 py-4 px-1 text-sm font-bold flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[18px]">description</span>
+                            Clause Text
+                        </a>
+<a class="border-transparent text-slate-500 dark:text-slate-400 hover:border-slate-300 hover:text-slate-700 dark:hover:text-slate-300 whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[18px]">checklist</span>
+                            Documentation Checklist
+                        </a>
+<a class="border-transparent text-slate-500 dark:text-slate-400 hover:border-slate-300 hover:text-slate-700 dark:hover:text-slate-300 whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+                            Borrower Preview
+                        </a>
+</nav>
+</div>
+</div>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto px-8 pb-32">
+<div class="max-w-4xl mx-auto flex flex-col gap-8 py-6">
+<!-- Editor Section -->
+<section class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<!-- Toolbar -->
+<div class="flex items-center justify-between p-2 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+<div class="flex items-center gap-1">
+<div class="flex items-center bg-white dark:bg-slate-900 rounded-md border border-slate-200 dark:border-slate-800 p-0.5">
+<button class="p-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors" title="Bold">
+<span class="material-symbols-outlined text-[20px]">format_bold</span>
+</button>
+<button class="p-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors" title="Italic">
+<span class="material-symbols-outlined text-[20px]">format_italic</span>
+</button>
+<button class="p-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors" title="Underline">
+<span class="material-symbols-outlined text-[20px]">format_underlined</span>
+</button>
+</div>
+<div class="w-px h-6 bg-slate-300 dark:bg-slate-700 mx-2"></div>
+<div class="flex items-center bg-white dark:bg-slate-900 rounded-md border border-slate-200 dark:border-slate-800 p-0.5">
+<button class="p-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors" title="Bullet List">
+<span class="material-symbols-outlined text-[20px]">format_list_bulleted</span>
+</button>
+<button class="p-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded transition-colors" title="Numbered List">
+<span class="material-symbols-outlined text-[20px]">format_list_numbered</span>
+</button>
+</div>
+<div class="w-px h-6 bg-slate-300 dark:bg-slate-700 mx-2"></div>
+<button class="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-primary bg-primary/10 hover:bg-primary/20 rounded-md transition-colors">
+<span class="material-symbols-outlined text-[18px]">data_object</span>
+                                    Insert Variable
+                                </button>
+</div>
+<div class="text-xs text-slate-400 font-medium px-2">Last saved 2m ago</div>
+</div>
+<!-- Text Area -->
+<div class="p-8 min-h-[400px]">
+<h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Self-Employment Verification Clause</h3>
+<div class="prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 space-y-4">
+<p>For applicants identified as <span class="bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200 px-1 rounded font-mono text-sm">{Employment_Type}</span>, the following documentation and verification standards apply.</p>
+<p>The applicant must provide proof of income stability over the last <span class="bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 px-1 rounded font-mono text-sm">{Assessment_Period}</span> years. This includes but is not limited to filed Income Tax Returns (ITR) and audited financial statements.</p>
+<p>Failure to provide adequate documentation within <span class="bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200 px-1 rounded font-mono text-sm">{Submission_Window}</span> days may result in the application being moved to a "High Risk" category or rejected outright as per Credit Policy Guidelines Section 4.2.</p>
+<div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-100 dark:border-slate-800 mt-6">
+<p class="text-sm text-slate-500 dark:text-slate-400 italic">
+<span class="material-symbols-outlined text-[16px] align-middle mr-1">info</span>
+                                        Note: This clause will be appended to the "Terms of Agreement" section of the final loan document.
+                                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Preview Card Section -->
+<div class="flex gap-6">
+<div class="flex-1">
+<h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">fact_check</span>
+                                Required Documentation Preview
+                            </h3>
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="space-y-3">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-3 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
+<div class="flex items-center gap-3">
+<div class="bg-white dark:bg-slate-900 p-2 rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-red-500 text-[24px]">picture_as_pdf</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Income Tax Returns (ITR)</p>
+<p class="text-xs text-slate-500">Last 3 Years • Mandatory</p>
+</div>
+</div>
+<span class="px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-200 dark:bg-slate-700 rounded">Required</span>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-3 rounded-lg border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
+<div class="flex items-center gap-3">
+<div class="bg-white dark:bg-slate-900 p-2 rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-blue-500 text-[24px]">account_balance</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Business Registration Proof</p>
+<p class="text-xs text-slate-500">GST or Incorporation Cert • Mandatory</p>
+</div>
+</div>
+<span class="px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-200 dark:bg-slate-700 rounded">Required</span>
+</div>
+<!-- Add new -->
+<button class="w-full py-2 border border-dashed border-slate-300 dark:border-slate-700 rounded-lg text-sm text-slate-500 hover:text-primary hover:border-primary hover:bg-primary/5 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                                        Add Document Requirement
+                                     </button>
+</div>
+</div>
+</div>
+<!-- Sidebar Tips -->
+<div class="w-72 shrink-0">
+<div class="bg-primary/5 rounded-xl p-5 border border-primary/10">
+<h4 class="text-primary font-bold text-sm mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">lightbulb</span>
+                                    Smart Suggestion
+                                </h4>
+<p class="text-sm text-slate-700 dark:text-slate-300 mb-4 leading-relaxed">
+                                    Since you selected <strong>Self-Employed</strong>, we recommend adding a requirement for "Computation of Income" statements to verify cash flow beyond taxable income.
+                                </p>
+<button class="text-sm font-bold text-primary hover:underline">Auto-Add Requirement</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Action Footer -->
+<footer class="shrink-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 p-4 px-8 z-10 flex items-center justify-between shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+<button class="px-6 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 font-bold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                    Back
+                </button>
+<div class="flex items-center gap-4">
+<span class="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-emerald-500">check_circle</span>
+                        All changes saved
+                    </span>
+<button class="px-6 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 font-bold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                        Save Draft
+                    </button>
+<button class="px-8 py-2.5 rounded-lg bg-primary text-white font-bold text-sm hover:bg-blue-700 transition-colors shadow-md shadow-blue-500/20 flex items-center gap-2">
+                        Next: Review &amp; Publish
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</footer>
+</main>
+</div>
+</body></html>

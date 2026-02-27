@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Credit Policy Builder - Policy Attributes</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2231",
+                        "border-light": "#e7ebf3",
+                        "border-dark": "#2d3748",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark px-6 py-3 shadow-sm">
+<div class="max-w-[1440px] mx-auto flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="size-8 text-primary">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold tracking-tight text-gray-900 dark:text-white">Credit Policy Builder</h2>
+</div>
+<div class="flex items-center gap-8">
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium text-primary" href="#">Policies</a>
+<a class="text-sm font-medium text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition-colors" href="#">Reports</a>
+<a class="text-sm font-medium text-gray-600 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition-colors" href="#">Settings</a>
+</nav>
+<div class="flex items-center gap-3 pl-6 border-l border-border-light dark:border-border-dark">
+<button class="text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-9 ring-2 ring-gray-100 dark:ring-gray-700 cursor-pointer" data-alt="User profile avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAP81aBAFd2h1mgqITPrr4XUkP130bivYQtQOXpGlb16d2BBz85lUvrXAz5_yeLVyKwb5U4k-bDOHGM5blyCc-znMiqxdQyua7RbHHhebJBXBVX3yE_V0x1GSmgJ0hitc39WIVrw-ctDPistRmWsBsdA_qCQPhV0LnsQ_GAhHsHWiwKvYU4qZU82S7NMYy94EHFAK6gkS7f5p_addohl0dhfnweLUKOJSZ75nndGLbMMkv9_jzRISUjIhoVlODFcQIm-2qkGvMGjXk");'>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow w-full max-w-[1024px] mx-auto px-4 sm:px-6 py-8">
+<!-- Progress Stepper -->
+<div class="mb-10 w-full overflow-x-auto pb-4">
+<div class="flex items-center justify-between min-w-[768px]">
+<!-- Step 1: Attributes (Active) -->
+<div class="flex flex-col items-center relative group">
+<div class="flex items-center justify-center size-10 rounded-full bg-primary text-white font-bold text-sm shadow-md ring-4 ring-primary/20 z-10">
+                        1
+                    </div>
+<span class="absolute -bottom-7 text-sm font-bold text-primary whitespace-nowrap">Attributes</span>
+</div>
+<div class="flex-1 h-1 bg-gray-200 dark:bg-gray-700 mx-2 rounded-full relative top-[-10px]"></div>
+<!-- Step 2: Eligibility -->
+<div class="flex flex-col items-center relative group">
+<div class="flex items-center justify-center size-8 rounded-full bg-surface-light dark:bg-surface-dark border-2 border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 font-medium text-sm z-10">
+                        2
+                    </div>
+<span class="absolute -bottom-7 text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">Eligibility</span>
+</div>
+<div class="flex-1 h-1 bg-gray-200 dark:bg-gray-700 mx-2 rounded-full relative top-[-10px]"></div>
+<!-- Step 3: Parameters -->
+<div class="flex flex-col items-center relative group">
+<div class="flex items-center justify-center size-8 rounded-full bg-surface-light dark:bg-surface-dark border-2 border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 font-medium text-sm z-10">
+                        3
+                    </div>
+<span class="absolute -bottom-7 text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">Parameters</span>
+</div>
+<div class="flex-1 h-1 bg-gray-200 dark:bg-gray-700 mx-2 rounded-full relative top-[-10px]"></div>
+<!-- Step 4: Rule Engine -->
+<div class="flex flex-col items-center relative group">
+<div class="flex items-center justify-center size-8 rounded-full bg-surface-light dark:bg-surface-dark border-2 border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 font-medium text-sm z-10">
+                        4
+                    </div>
+<span class="absolute -bottom-7 text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">Rule Engine</span>
+</div>
+<div class="flex-1 h-1 bg-gray-200 dark:bg-gray-700 mx-2 rounded-full relative top-[-10px]"></div>
+<!-- Step 5: Clauses -->
+<div class="flex flex-col items-center relative group">
+<div class="flex items-center justify-center size-8 rounded-full bg-surface-light dark:bg-surface-dark border-2 border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 font-medium text-sm z-10">
+                        5
+                    </div>
+<span class="absolute -bottom-7 text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">Clauses</span>
+</div>
+<div class="flex-1 h-1 bg-gray-200 dark:bg-gray-700 mx-2 rounded-full relative top-[-10px]"></div>
+<!-- Step 6: Review -->
+<div class="flex flex-col items-center relative group">
+<div class="flex items-center justify-center size-8 rounded-full bg-surface-light dark:bg-surface-dark border-2 border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 font-medium text-sm z-10">
+                        6
+                    </div>
+<span class="absolute -bottom-7 text-sm font-medium text-gray-500 dark:text-gray-400 whitespace-nowrap">Review</span>
+</div>
+</div>
+</div>
+<!-- Page Heading -->
+<div class="flex flex-col gap-2 mb-8 mt-6">
+<h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">Policy Attributes</h1>
+<p class="text-base text-gray-500 dark:text-gray-400 max-w-2xl">Define the core metadata and scope for your new credit lending policy. This information sets the boundaries for the rules engine.</p>
+</div>
+<!-- Main Form Card -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-border-light dark:border-border-dark overflow-hidden">
+<div class="p-6 md:p-8">
+<!-- Header of card -->
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="text-lg font-bold text-gray-900 dark:text-white">Basic Information</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">Enter the fundamental details of the policy.</p>
+</div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400">
+                        Draft Status
+                    </span>
+</div>
+<!-- Form Grid -->
+<form class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+<!-- Policy Name -->
+<div class="md:col-span-1">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="policyName">Policy Name <span class="text-red-500">*</span></label>
+<input class="w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm py-2.5" id="policyName" name="policyName" placeholder="e.g., Q4 Retail Auto Loans" type="text"/>
+</div>
+<!-- Policy ID (Auto-generated/Read-only feel) -->
+<div class="md:col-span-1">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="policyId">Policy ID</label>
+<div class="relative">
+<input class="w-full rounded-lg border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50 text-gray-500 dark:text-gray-400 shadow-sm cursor-not-allowed sm:text-sm py-2.5" id="policyId" name="policyId" readonly="" type="text" value="POL-2023-8842X"/>
+<div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-400 text-lg">lock</span>
+</div>
+</div>
+</div>
+<!-- Policy Type -->
+<div class="md:col-span-1">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="policyType">Policy Type <span class="text-red-500">*</span></label>
+<select class="w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm py-2.5" id="policyType" name="policyType">
+<option disabled="" selected="" value="">Select type...</option>
+<option value="retail">Retail Lending</option>
+<option value="sme">SME / Business Banking</option>
+<option value="mortgage">Mortgage</option>
+<option value="corporate">Corporate</option>
+</select>
+</div>
+<!-- Target Segment -->
+<div class="md:col-span-1">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="targetSegment">Primary Segment</label>
+<select class="w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm py-2.5" id="targetSegment" name="targetSegment">
+<option value="mass">Mass Market</option>
+<option value="affluent">Affluent</option>
+<option value="hnw">High Net Worth</option>
+</select>
+</div>
+<!-- Date Range -->
+<div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+<div>
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="startDate">Effective Date</label>
+<div class="relative">
+<input class="w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm py-2.5" id="startDate" name="startDate" type="date"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="endDate">Expiry Date</label>
+<div class="relative">
+<input class="w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm py-2.5" id="endDate" name="endDate" type="date"/>
+</div>
+</div>
+</div>
+<!-- Customer Segments (Tags) -->
+<div class="md:col-span-2 pt-2">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Target Customer Tags</label>
+<div class="p-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 min-h-[50px] flex flex-wrap gap-2 focus-within:ring-1 focus-within:ring-primary focus-within:border-primary transition-all">
+<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-primary/10 text-primary border border-primary/20">
+                                Salaried
+                                <button class="ml-1.5 inline-flex items-center justify-center text-primary/70 hover:text-primary" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</span>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-primary/10 text-primary border border-primary/20">
+                                Self-Employed
+                                <button class="ml-1.5 inline-flex items-center justify-center text-primary/70 hover:text-primary" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</span>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-sm p-1 min-w-[120px] dark:text-white placeholder-gray-400" placeholder="Add segment..." type="text"/>
+</div>
+<p class="mt-1.5 text-xs text-gray-500 dark:text-gray-400">Type and press Enter to add multiple tags (e.g., Doctors, Lawyers, Public Sector).</p>
+</div>
+<!-- Description -->
+<div class="md:col-span-2 pt-2">
+<label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1" for="description">Description</label>
+<textarea class="w-full rounded-lg border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm p-3" id="description" name="description" placeholder="Provide a brief summary of this policy's intent and scope..." rows="4"></textarea>
+</div>
+</form>
+</div>
+<!-- Sticky Footer inside Card or just bottom section -->
+<div class="bg-gray-50 dark:bg-gray-800/50 px-6 py-4 md:px-8 border-t border-border-light dark:border-border-dark flex flex-col-reverse md:flex-row justify-between items-center gap-4">
+<button class="w-full md:w-auto px-6 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 text-sm font-semibold text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors" type="button">
+                    Cancel
+                </button>
+<div class="flex items-center gap-4 w-full md:w-auto">
+<span class="text-sm text-gray-500 hidden md:inline-block">Step 1 of 6</span>
+<button class="w-full md:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-primary text-white text-sm font-semibold hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary shadow-sm transition-colors" type="button">
+                        Save &amp; Continue
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>
